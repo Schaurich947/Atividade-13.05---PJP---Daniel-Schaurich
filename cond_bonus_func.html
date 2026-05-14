@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<h3>Quantidade de Tarefas Concluídas (apenas as concluídas!):</h3>
+
+<body>
+    <input id="entrada" placeholder="Tarefas Concluídas">
+    <button onclick="processar()">Calcular Salário</button>
+    <div id="saida"></div>
+</body>
+<script>
+    function processar() {
+        let numero = document.getElementById("entrada").value;
+        let salario = 1200.00
+        let salarioC1 = salario + 100.00
+        let salarioC2 = salario * 1.3
+        if (numero == "") {
+            document.getElementById("saida").innerHTML = "Por favor, preencha o campo vazio.";
+            return;
+        }
+        else if (numero < 6) {
+            document.getElementById("saida").innerHTML = "Sem comissões por não atingir as metas! Seu salário é de R$ " + salario + ".";
+        }
+        else if (numero >= 6 && numero < 11) {
+            document.getElementById("saida").innerHTML = "Comissão de 100 reais por atingir a meta! Seu salário é de " + salarioC1 + " reais.";
+        }
+        else {
+            document.getElementById("saida").innerHTML = "Comissão de 400 reais por atingir a meta! Seu salário é de " + salarioC2 + " reais.";
+        }
+    }
+</script>
+
+</html>

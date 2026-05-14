@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<h3>Tela de Login</h3>
+
+<body>
+    <div>E-mail:</div>
+    <input id="user" placeholder="usuario@email.com">
+    <div>Senha:</div>
+    <input id="pass" placeholder="senha">
+    <div><button onclick="validarLogin()">Acessar</button></div>
+    <div id="saida"></div>
+</body>
+<script>
+    function validarLogin() {
+        let user = document.getElementById("user").value;
+        let userCadastrado = "usuarioteste@teste1.com";
+        let password = document.getElementById("pass").value;
+        let passwordCadastrada = "1234567890teste"
+        if (user === "" || password === "") {
+            document.getElementById("saida").innerHTML = "Por favor, preencha todos os campos vazios.";
+        }
+        else if (!user.includes("@") || !user.includes(".")) {
+            document.getElementById("saida").innerHTML = "Por favor, insira um formato de e-mail válido.";
+        }
+        else if (user === userCadastrado && password === !passwordCadastrada) {
+            document.getElementById("saida").innerHTML = "Login não efetuado, usuario ou senha errados!";
+        }
+        else if (user === userCadastrado && password === passwordCadastrada) {
+            document.getElementById("saida").innerHTML = "Login efetuado com sucesso!";
+        } else {
+            document.getElementById("saida").innerHTML = "Login não efetuado, usuario ou senha errados!";
+        }
+    }
+</script>
+
+</html>
